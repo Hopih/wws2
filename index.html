@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WMS А2 — Товары</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark">A2</div>
+          <div>
+            <div class="brand-name">WMS А2</div>
+            <div class="brand-sub">Складской контур</div>
+          </div>
+        </div>
+        <nav class="nav-section" aria-label="Раздел">
+          <span class="crumb">Склад</span>
+          <span class="crumb">/</span>
+          <span class="crumb current">Товары</span>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <div class="meta">
+          <div>
+            <h1>Товары на складе</h1>
+            <p>Поиск по SKU и названию, фильтр по статусу, карточка позиции.</p>
+          </div>
+          <div class="count">Показано: <span id="count">0</span></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="sr-only" for="search">Поиск по товару или SKU</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Поиск по товару или SKU"
+            autocomplete="off"
+          />
+          <select id="status-filter" class="select" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option>
+            <option value="ready">Готов к отгрузке</option>
+            <option value="storage">На хранении</option>
+            <option value="picking">На сборке</option>
+            <option value="written_off">Списан</option>
+          </select>
+        </div>
+
+        <section class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Товар</th>
+                <th>Ячейка</th>
+                <th>Статус</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" class="empty" hidden>Ничего не найдено</div>
+        </section>
+      </main>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+    <aside id="drawer" class="drawer" aria-live="polite">
+      <div id="card"></div>
+    </aside>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    </style>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
